@@ -52,6 +52,7 @@ Debian        |  https://packages.debian.org/trixie/miniflux
 Ubuntu        |  https://packages.ubuntu.com/noble/miniflux
 FreeBSD       |  https://www.freshports.org/www/miniflux/
 Nix           |  https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/mi/miniflux
+MASH (Ansible) |  https://github.com/mother-of-all-self-hosting/mash-playbook/blob/main/docs/services/miniflux.md
 
 <h2 id="next-steps">After Installing <a class="anchor" href="#next-steps" title="Permalink">¶</a></h2>
 
