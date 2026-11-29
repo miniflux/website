@@ -65,6 +65,9 @@ make linux-armv6
 # ARM 32-bit variant 5 (arm32v5)
 make linux-armv5
 
+# RISC-V 64-bit
+make linux-riscv64
+
 # macOS (amd64)
 make darwin-amd64
 
@@ -74,11 +77,11 @@ make darwin-arm64
 # FreeBSD (amd64)
 make freebsd-amd64
 
+# FreeBSD (arm64)
+make freebsd-arm64
+
 # OpenBSD (amd64)
 make openbsd-amd64
-
-# Windows (amd64)
-make windows-amd64
 ```
 
 <h2 id="cleanup">Remove Precompiled Binaries <a class="anchor" href="#cleanup" title="Permalink">¶</a></h2>
@@ -109,7 +112,7 @@ make test
 
 <h2 id="integration-tests">Integration Tests <a class="anchor" href="#integration-tests" title="Permalink">¶</a></h2>
 
-Integration tests validate API endpoints with a real database.
+Integration tests validate the storage layer, the REST API, the Google Reader API, and the Fever API with a real database.
 
 You need to have PostgreSQL installed locally, preconfigured with the user "postgres" and the password "postgres".
 Alternatively, you can [run a local PostgreSQL database with Docker](#postgresql-docker).
@@ -120,32 +123,39 @@ To run integration tests, execute the following command:
 make integration-test ; make clean-integration-test
 ```
 
-If the test suite fails, you will see the logs of Miniflux.
+The tests create a `miniflux_test` database and run against an in-process server, so you don't need to start Miniflux. `make clean-integration-test` drops the test database.
 
 <h2 id="docker-image">Build Docker Image <a class="anchor" href="#docker-image" title="Permalink">¶</a></h2>
 
-Miniflux supports different architectures for Docker images: `amd64`, `arm32v6`, `arm32v7`, and `arm64v8`.
+Miniflux supports different architectures for Docker images: `amd64`, `arm64`, `arm/v7`, `arm/v6`, and `riscv64`.
 
-Here is an example to build only the `amd64` image:
+Build an image for the current platform:
 
 ```bash
 make docker-image
 ```
 
-Build all images and override the image name:
+Build a [distroless](https://github.com/GoogleContainerTools/distroless) image for the current platform:
 
 ```bash
-make docker-images DOCKER_IMAGE=your-namespace/miniflux
+make docker-image-distroless
 ```
 
-Override the build version:
+The local images are tagged with the version when the current commit has a release tag, and `dev` otherwise. The distroless image gets a `-distroless` suffix, for example `miniflux/miniflux:dev-distroless`.
+
+Override the image name:
+
+```bash
+make docker-image DOCKER_IMAGE=your-namespace/miniflux
+```
+
+Build the images for all architectures and push them to a registry:
 
 ```bash
 make docker-images DOCKER_IMAGE=your-namespace/miniflux VERSION=42
 ```
 
-Note that you need to enable Docker experimental features to build multi-platform images.
-Miniflux uses [buildx](https://docs.docker.com/buildx/working-with-buildx/).
+`VERSION` is required with `make docker-images`. Multi-platform images are built with [buildx](https://docs.docker.com/build/building/multi-platform/).
 
 <h2 id="rpm">Build RPM Package <a class="anchor" href="#rpm" title="Permalink">¶</a></h2>
 
@@ -166,7 +176,7 @@ You can build your own Debian package using this command:
 make debian
 ```
 
-Use the following command to build packages for all supported architectures (`amd64`, `arm64`, and `armhf`):
+Use the following command to build packages for all supported architectures (`amd64`, `arm64`, `armhf`, and `riscv64`):
 
 ```bash
 make debian-packages

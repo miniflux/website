@@ -15,7 +15,7 @@ url: features.html
 - Fetches website icons (favicons).
 - Saves articles to third-party services.
 - Provides full-text search (powered by Postgres).
-- Available in 20 languages: Portuguese (Brazilian), Chinese (Simplified and Traditional), Dutch, English (US), Finnish, French, German, Greek, Hindi, Indonesian, Italian, Japanese, Polish, Romanian, Russian, Taiwanese POJ, Ukrainian, Spanish, and Turkish.
+- Available in 24 languages: Arabic, Chinese (Simplified and Traditional), Dutch, English (US), Finnish, French, Galician, German, Greek, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazilian), Romanian, Russian, Spanish, Taiwanese POJ, Turkish, Ukrainian, and Vietnamese.
 
 <h2 id="privacy">Privacy <a class="anchor" href="#privacy" title="Permalink">¶</a></h2>
 

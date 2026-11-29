@@ -26,6 +26,7 @@ Docker images are published to three different container registries:
 - `arm64`
 - `arm/v7`
 - `arm/v6`
+- `riscv64`
 
 **Docker Tags Naming Convention:**
 

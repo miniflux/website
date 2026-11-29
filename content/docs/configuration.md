@@ -222,6 +222,11 @@ For variables ending in <code>_FILE</code>, the value is a path to a file that c
         <p>When empty, Miniflux uses a default User-Agent that includes the Miniflux version.</p>
         <p><em>Default is empty.</em></p>
     </dd>
+    <dt id="http-server-max-body-size"><a href="#http-server-max-body-size"><code>HTTP_SERVER_MAX_BODY_SIZE</code></a></dt>
+    <dd>
+        <p>Maximum body size for incoming HTTP requests in Mebibyte (MiB). Larger requests are rejected. Increase this value if you upload larger files, such as big OPML imports.</p>
+        <p><em>Default is 15 MiB.</em></p>
+    </dd>
     <dt id="http-server-timeout"><a href="#http-server-timeout"><code>HTTP_SERVER_TIMEOUT</code></a></dt>
     <dd>
         <p>Read, write, and idle timeout in seconds for the HTTP server.</p>

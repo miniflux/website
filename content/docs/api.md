@@ -851,9 +851,8 @@ Available filters:
 - `status`: Entry status (read, unread or removed), this option can be repeated to filter by multiple statuses (version >= 2.0.24)
 - `offset`
 - `limit`
-- `order`: "id", "status", "published\_at", "category\_title",
-"category\_id"
-- `direction`: "asc" or "desc"
+- `order`: `id`, `status`, `changed_at` (since Miniflux 2.0.20), `published_at`, `created_at` (since Miniflux 2.0.26), `category_title`, `category_id`, `title`, or `author` (since Miniflux 2.0.38). Default: `published_at`
+- `direction`: `asc` or `desc`. Default: `asc`
 - `before` (unix timestamp, available since Miniflux 2.0.9)
 - `after` (unix timestamp, available since Miniflux 2.0.9)
 - `published_before` (unix timestamp, available since Miniflux 2.0.49)
@@ -864,8 +863,14 @@ Available filters:
 - `after_entry_id` (int64, available since Miniflux 2.0.9)
 - `starred` (boolean, available since Miniflux 2.0.9)
 - `search`: search query (text, available since Miniflux 2.0.10)
+- `tags`: filter by entry tag, case-insensitively. Repeat this parameter to require all supplied tags, for example `tags=technology&tags=go` (text, available since Miniflux 2.0.43)
 - `category_id`: filter by category (int, available since Miniflux 2.0.19)
+- `feed_id`: filter by feed (int64)
 - `globally_visible`: filter on globally visible entries (boolean, available since Miniflux 2.2.0)
+
+The category ID in the URL always takes precedence over the `category_id` query parameter. A `feed_id` query parameter narrows the results to one feed of the category. Before Miniflux 2.3.6, a `category_id` query parameter replaced the ID in the URL.
+
+Since Miniflux 2.3.6, timestamps past PostgreSQL's finite timestamp range, and `search` or `tags` values with null bytes or invalid UTF-8, return a `400 Bad Request` error instead of a server error.
 
 Response:
 
@@ -938,9 +943,8 @@ Available filters:
 - `status`: Entry status (read, unread or removed), this option can be repeated to filter by multiple statuses (version >= 2.0.24)
 - `offset`
 - `limit`
-- `order`: "id", "status", "published\_at", "category\_title",
-"category\_id"
-- `direction`: "asc" or "desc"
+- `order`: `id`, `status`, `changed_at` (since Miniflux 2.0.20), `published_at`, `created_at` (since Miniflux 2.0.26), `category_title`, `category_id`, `title`, or `author` (since Miniflux 2.0.38). Default: `published_at`
+- `direction`: `asc` or `desc`. Default: `asc`
 - `before` (unix timestamp, available since Miniflux 2.0.9)
 - `after` (unix timestamp, available since Miniflux 2.0.9)
 - `published_before` (unix timestamp, available since Miniflux 2.0.49)
@@ -951,8 +955,13 @@ Available filters:
 - `after_entry_id` (int64, available since Miniflux 2.0.9)
 - `starred` (boolean, available since Miniflux 2.0.9)
 - `search`: search query (text, available since Miniflux 2.0.10)
+- `tags`: filter by entry tag, case-insensitively. Repeat this parameter to require all supplied tags, for example `tags=technology&tags=go` (text, available since Miniflux 2.0.43)
 - `category_id`: filter by category (int, available since Miniflux 2.0.19)
 - `globally_visible`: filter on globally visible entries (boolean, available since Miniflux 2.2.0)
+
+The feed ID in the URL always takes precedence over the `feed_id` query parameter. Before Miniflux 2.3.6, a `feed_id` query parameter replaced the ID in the URL.
+
+Since Miniflux 2.3.6, timestamps past PostgreSQL's finite timestamp range, and `search` or `tags` values with null bytes or invalid UTF-8, return a `400 Bad Request` error instead of a server error.
 
 Response:
 
@@ -1037,9 +1046,8 @@ Available filters:
 - `status`: Entry status (read, unread or removed), this option can be repeated to filter by multiple statuses (version >= 2.0.24)
 - `offset`
 - `limit`
-- `order`: "id", "status", "published\_at", "category\_title",
-"category\_id"
-- `direction`: "asc" or "desc"
+- `order`: `id`, `status`, `changed_at` (since Miniflux 2.0.20), `published_at`, `created_at` (since Miniflux 2.0.26), `category_title`, `category_id`, `title`, or `author` (since Miniflux 2.0.38). Default: `published_at`
+- `direction`: `asc` or `desc`. Default: `asc`
 - `before` (unix timestamp, available since Miniflux 2.0.9)
 - `after` (unix timestamp, available since Miniflux 2.0.9)
 - `published_before` (unix timestamp, available since Miniflux 2.0.49)
@@ -1050,8 +1058,12 @@ Available filters:
 - `after_entry_id` (int64, available since Miniflux 2.0.9)
 - `starred` (boolean, available since Miniflux 2.0.9)
 - `search`: search query (text, available since Miniflux 2.0.10)
+- `tags`: filter by entry tag, case-insensitively. Repeat this parameter to require all supplied tags, for example `tags=technology&tags=go` (text, available since Miniflux 2.0.43)
 - `category_id`: filter by category (int, available since Miniflux 2.0.24)
+- `feed_id`: filter by feed (int64, available since Miniflux 2.0.24)
 - `globally_visible`: filter on globally visible entries (boolean, available since Miniflux 2.2.0)
+
+Since Miniflux 2.3.6, timestamps past PostgreSQL's finite timestamp range, and `search` or `tags` values with null bytes or invalid UTF-8, return a `400 Bad Request` error instead of a server error.
 
 Response:
 
@@ -1188,10 +1200,10 @@ Continue with `before_entry_id=15512`, and stop when `entry_ids` is empty. For a
 
 For non-ID sorting, the entry ID is the final tie-breaker in the same direction, giving deterministic ordering for unchanged data. The last returned ID is **not** a next-page cursor for sorts such as `published_at`: adding an ID boundary can skip matching entries. Use `limit` and `offset` for non-ID sorting, or `order=id` for ID-boundary pagination. Changes to matching entries between requests can still affect pagination; deterministic ordering does not provide a snapshot.
 
-**Compatibility warning:** Older servers may silently ignore unknown query parameters and return broader results. A successful response does not prove that the requested filters or ID boundaries were applied. Confirm server support for additional parameters before relying on them, especially for ID-boundary pagination.
+**Compatibility warning:** Servers older than Miniflux v2.3.6 silently ignore the parameters they don't support and return broader results. A successful response does not prove that the requested filters or ID boundaries were applied. Check the server version with the [version endpoint](#endpoint-version) before relying on them, especially for ID-boundary pagination.
 
 <div class="info">
-This API endpoint was introduced in Miniflux v2.3.2. The release supporting the additional filters and sorting options will be documented once confirmed.
+This API endpoint was introduced in Miniflux v2.3.2 with the <code>status</code> (single value), <code>starred</code>, <code>limit</code>, and <code>offset</code> parameters. The other filters, repeated <code>status</code> values, and the sorting options are available since Miniflux v2.3.6.
 </div>
 
 <h3 id="endpoint-update-entries">Update Entries <a class="anchor" href="#endpoint-update-entries" title="Permalink">¶</a></h3>
@@ -1220,6 +1232,45 @@ Request:
     PUT /v1/entries/1234/bookmark
 
 Returns a `204` status code for success.
+
+<h3 id="endpoint-share-entry">Share Entry <a class="anchor" href="#endpoint-share-entry" title="Permalink">¶</a></h3>
+
+Creates a public share link for an entry, like the "Share" button in the web UI.
+
+Request:
+
+    POST /v1/entries/1234/share
+
+Response:
+
+```json
+{
+    "share_code": "3f9a1c0e7b2d4a6f8e5c1b9d0a7e3f2c4b6d8a1e"
+}
+```
+
+- Returns a `201 Created` status code when a new share code is created, or `200 OK` with the existing code when the entry is already shared.
+- Returns a `404 Not Found` status code when the entry doesn't exist or belongs to another user.
+- The shared entry is publicly available at `https://miniflux.example.org/share/{share_code}`.
+
+<div class="info">
+This API endpoint is available since Miniflux v2.3.6.
+</div>
+
+<h3 id="endpoint-unshare-entry">Unshare Entry <a class="anchor" href="#endpoint-unshare-entry" title="Permalink">¶</a></h3>
+
+Removes the share code of an entry. The public share link stops working.
+
+Request:
+
+    DELETE /v1/entries/1234/share
+
+- Returns a `204 No Content` status code for success, including when the entry was not shared.
+- Returns a `404 Not Found` status code when the entry doesn't exist or belongs to another user.
+
+<div class="info">
+This API endpoint is available since Miniflux v2.3.6.
+</div>
 
 <h3 id="endpoint-get-enclosure">Get Enclosure <a class="anchor" href="#endpoint-get-enclosure" title="Permalink">¶</a></h3>
 
@@ -1646,8 +1697,10 @@ Request:
 
     DELETE /v1/users/270
 
+Returns a `204 No Content` status code once the user and all their data are deleted. Administrators cannot delete their own account.
+
 <div class="info">
-You must be an administrator to delete users.
+You must be an administrator to delete users. Before Miniflux 2.3.6, the deletion ran in the background after the response was sent, and failures were only logged.
 </div>
 
 <h3 id="integrations-status">Integrations Status <a class="anchor" href="#integrations-status" title="Permalink">¶</a></h3>
@@ -1719,7 +1772,6 @@ Response:
         "id": 1,
         "user_id": 1,
         "description": "My API Key",
-        "token": "1234567890abcdef1234567890abcdef",
         "created_at": "2023-10-07T03:52:50.013556Z",
         "last_used_at": "2023-10-07T03:52:50.013556Z"
     }
@@ -1727,7 +1779,7 @@ Response:
 ```
 
 <div class="info">
-This endpoint is available since Miniflux 2.2.9.
+This endpoint is available since Miniflux 2.2.9. Since Miniflux 2.3.6, the response no longer includes the <code>token</code> of each key: Miniflux only stores a SHA-256 digest of it.
 </div>
 
 <h3 id="endpoint-create-api-key">Create API Key <a class="anchor" href="#endpoint-create-api-key" title="Permalink">¶</a></h3>
@@ -1750,6 +1802,8 @@ Response:
     "last_used_at": "2023-10-07T03:52:50.013556Z"
 }
 ```
+
+Since Miniflux 2.3.6, this is the only response that includes the `token`. Store it securely: it can't be retrieved later. To replace a lost token, delete the key and create a new one.
 
 <div class="info">
 This endpoint is available since Miniflux 2.2.9.
