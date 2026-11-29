@@ -1,7 +1,6 @@
 ---
 title: Documentation
 description: Miniflux's Documentation
-slug: index.html
 aliases:
 - /docs/services.html
 ---
