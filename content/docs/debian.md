@@ -28,13 +28,13 @@ You will need sudo access to make these changes:
 Here is a basic template for `/etc/apt/sources.list.d/miniflux.list`:
 
 ```
-deb [trusted=yes] https://repo.miniflux.app/apt/ * *
+deb [trusted=yes lang=none] https://repo.miniflux.app/apt/ /
 ```
 
 Or run this one-liner:
 
 ```bash
-echo "deb [trusted=yes] https://repo.miniflux.app/apt/ * *" | sudo tee /etc/apt/sources.list.d/miniflux.list > /dev/null
+echo "deb [trusted=yes lang=none] https://repo.miniflux.app/apt/ /" | sudo tee /etc/apt/sources.list.d/miniflux.list > /dev/null
 ```
 
 Update the list of packages:
