@@ -13,6 +13,7 @@ Table of Contents
 - [Fluxjs](#fluxjs) (Web frontend)
 - [FluxNews](#fluxnews) (iOS / Android / FOSS)
 - [FocusReader](https://play.google.com/store/apps/details?id=allen.town.focus.reader) (Android / Freemium / Proprietary)
+- [Kozue](#kozue) (Windows / Free / Proprietary)
 - [Lire](#lire) (iOS/macOS / Paid / Proprietary)
 - [Microflux](#microflux) (Android)
 - [Miniflutt](#miniflutt) (Android)
@@ -81,6 +82,19 @@ It synchronizes seamlessly with the Miniflux API to bring your favorite articles
 Enjoy full offline support, intuitive gestures, a true OLED black mode, and a powerful new media engine for an uninterrupted listening experience.
 
 Links: [GitHub](https://github.com/KevinCFechtel/FluxNews), [iOS App Store](https://apps.apple.com/us/app/flux-news/id6761262233), [Google Play](https://play.google.com/store/apps/details?id=de.circle_dev.flux_news), [F-Droid](https://f-droid.org/packages/de.circle_dev.flux_news/)
+
+<h2 id="kozue">Kozue <a class="anchor" href="#kozue" title="Permalink">¶</a></h2>
+
+Kozue is a feed reader for Windows. It connects to Miniflux through the Miniflux REST API with an API key and syncs categories, read and unread states and starred articles in both directions. It can ask Miniflux for the full text of an article, import and export OPML, and read offline. It has keyboard shortcuts, screen reader support and 13 languages, and no telemetry.
+
+### Configuration
+
+1. Create a new API key in Miniflux (**Settings > API Keys**).
+2. In Kozue: on first start, choose **Miniflux** (or go to **Settings > Connection > Add account**). Enter the address of your Miniflux server (for example `https://reader.miniflux.app`) and the API key, then click **Connect**.
+
+- Use the server address only, without `/v1/`.
+
+Links: [Official website](https://kozue.app/en/), [Microsoft Store](https://apps.microsoft.com/detail/9N1N12TKRVL7), [GitHub](https://github.com/kozue-app/kozue)
 
 <h2 id="lire">Lire <a class="anchor" href="#lire" title="Permalink">¶</a></h2>
 
