@@ -32,6 +32,7 @@ Table of Contents
 - [Reeder Classic](http://reederapp.com/classic) (iOS/macOS / Paid / Proprietary)
 - [Reminiflux](#reminiflux) (Web frontend)
 - [RSS Guard](https://github.com/martinrotter/rssguard) (Windows, Linux, BSD, OS/2, or macOS / FOSS)
+- [Skim](https://skim.pnut.pl/) (Android / Paid / Proprietary)
 - [Telegram](https://telegram.org/)
 - [Tinyflux](#tinyflux) (Chrome/Firefox extension / FOSS)
 - [Unread](https://www.goldenhillsoftware.com/unread/) (iOS/macOS / Freemium / Proprietary)
