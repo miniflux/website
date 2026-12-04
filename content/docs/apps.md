@@ -30,6 +30,7 @@ Table of Contents
 - [Read You](#readyou) (Android / FOSS)
 - [ReadKit](https://readkit.app/) (iOS/macOS / Freemium / Proprietary)
 - [Reeder Classic](http://reederapp.com/classic) (iOS/macOS / Paid / Proprietary)
+- [Reedux](#reedux) (Android / Web frontend / Free / Proprietary)
 - [Reminiflux](#reminiflux) (Web frontend)
 - [RSS Guard](https://github.com/martinrotter/rssguard) (Windows, Linux, BSD, OS/2, or macOS / FOSS)
 - [Skim](https://skim.pnut.pl/) (Android / Paid / Proprietary)
@@ -223,6 +224,12 @@ Key features include:
 - Other features waiting for you to discover...
 
 Links: [GitHub](https://github.com/electh/ReactFlux)
+
+<h2 id="reedux">Reedux <a class="anchor" href="#reedux" title="Permalink">¶</a></h2>
+
+Minimalistic web frontend and native Android app, inspired by Reeder and partly by Material Design. Focused on gesture navigation and multi column layout on both web and foldables. Both web and Android version are only around 150 kB.
+
+Links: [Official website](https://reedux.app/), [Google Play](https://play.google.com/store/apps/details?id=app.reedux)
 
 <h2 id="reminiflux">Reminiflux <a class="anchor" href="#reminiflux" title="Permalink">¶</a></h2>
 
