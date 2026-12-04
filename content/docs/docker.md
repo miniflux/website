@@ -9,6 +9,7 @@ This document describes how to use the Docker images of Miniflux.
 - [Container Registries](#registries)
 - [How to Run the Container Manually](#docker)
 - [Docker Compose](#docker-compose)
+- [Weeny Cloud](#weeny-cloud)
 
 <h2 id="registries">Container Registries <a class="anchor" href="#registries" title="Permalink">¶</a></h2>
 
@@ -111,3 +112,9 @@ miniflux:
 ```
 
 Make sure to review the list of [configuration parameters]({{< relref configuration >}}) to customize your installation.
+
+<h2 id="weeny-cloud">Weeny Cloud <a class="anchor" href="#weeny-cloud" title="Permalink">¶</a></h2>
+
+[![Deploy on Weeny Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/miniflux)
+
+The template runs Miniflux and PostgreSQL together and generates an owner password. The reader opens on a private HTTPS URL.
