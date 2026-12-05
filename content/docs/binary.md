@@ -8,7 +8,7 @@ This document describes how to install the Miniflux binary on your Linux server.
 
 Make sure to [install and configure PostgreSQL]({{< ref "database.md" >}}) before installing Miniflux.
 
-You can download precompiled binaries from the [GitHub Releases page](https://github.com/miniflux/v2/releases). You can also [build the application from the source code]({{< ref "development.md" >}}).
+You can download precompiled binaries from the [GitHub Releases page](https://github.com/miniflux/v2/releases). You can also [build the application from the source code](https://github.com/miniflux/v2/blob/main/CONTRIBUTING.md#building).
 
 1. Copy the precompiled binary to a directory on your server, for example, `/usr/local/bin`.
 2. Make the file executable: `chmod +x miniflux`.

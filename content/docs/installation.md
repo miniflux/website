@@ -29,4 +29,4 @@ Ubuntu         |  Community (Binary) |  https://packages.ubuntu.com/noble/minifl
 Cloudron       |  Community (Binary) |  [Cloudron Installation]({{< ref "cloudron.md" >}})
 Appdonia       |  Community (Docker) |  https://appdonia.com/self-host/miniflux
 
-You can download precompiled binaries and packages from the [GitHub Releases page](https://github.com/miniflux/v2/releases). You can also [build the application from the source code]({{< ref "development.md" >}}).
+You can download precompiled binaries and packages from the [GitHub Releases page](https://github.com/miniflux/v2/releases). You can also [build the application from the source code](https://github.com/miniflux/v2/blob/main/CONTRIBUTING.md#building).

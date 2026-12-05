@@ -21,17 +21,7 @@ Table of Contents:
 
 <h2 id="pull-request">Why are you not merging my pull request? <a class="anchor" href="#pull-request" title="Permalink">¶</a></h2>
 
-Things to avoid:
-
-- Making too many changes, which makes the pull request hard to review.
-- Introducing breaking changes.
-- Adding new bugs, regressions, or security issues.
-- Adding unnecessary dependencies.
-- Slowing down the software.
-- Making changes that conflict with the software's philosophy.
-- Writing poor-quality code.
-- Creating pull requests that depend on other pull requests.
-- Making radical changes to the user interface.
+Read the [pull request guidelines](https://github.com/miniflux/v2/blob/main/CONTRIBUTING.md#pull-requests).
 
 <h2 id="feature-request">Why are you not developing my feature request? <a class="anchor" href="#feature-request" title="Permalink">¶</a></h2>
 
