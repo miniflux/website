@@ -3,12 +3,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="go-import" content="miniflux.app git https://github.com/miniflux/v2.git">
 
+    <meta name="color-scheme" content="light dark">
+
     <title>{{ .Title }}</title>
     {{ if .Description }}
         <meta name="description" content="{{ .Description }}">
     {{ end }}
+    <link rel="canonical" href="{{ .Permalink }}">
+
+    <meta property="og:site_name" content="{{ site.Title }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ .Title }}">
+    {{ with .Description }}
+    <meta property="og:description" content="{{ . }}">
+    {{ end }}
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:image" content="{{ "images/overview.png" | absURL }}">
 
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/logo/optimized/icon-180.png">
     <link rel="stylesheet" type="text/css" href="/stylesheet.css">
     {{ with .OutputFormats.Get "RSS" }}
     <link rel="alternate" type="application/atom+xml" title="Miniflux Releases" href="{{ .RelPermalink }}">
