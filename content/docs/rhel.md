@@ -56,4 +56,4 @@ Systemd reads the environment variables from the file <code>/etc/miniflux.conf</
 You must restart the service to apply any new values.
 </p>
 
-Make sure to review the list of [configuration parameters]({{< relref configuration >}}) to customize your installation.
+Make sure to review the list of [configuration parameters](https://github.com/miniflux/v2/blob/main/docs/configuration.md) to customize your installation.

@@ -7,8 +7,8 @@ aliases:
 ## Administration Guide
 
 - [Requirements]({{< relref requirements >}})
-- [Configuration Parameters]({{< relref configuration >}})
-- [Command Line Usage]({{< relref cli >}})
+- [Configuration Parameters](https://github.com/miniflux/v2/blob/main/docs/configuration.md)
+- [Command Line Usage](https://github.com/miniflux/v2/blob/main/docs/cli.md)
 - [Installation Instructions]({{< relref installation >}})
     - [Packages]({{< ref "installation" >}}#packages)
     - [Database Configuration]({{< ref "database.md" >}})
@@ -24,8 +24,7 @@ aliases:
 
 ## User Guide
 
-- [Keyboard Shortcuts]({{< relref keyboard_shortcuts >}})
-- [Filter, Rewrite and Scraper Rules]({{< relref rules >}})
+- [Filter, Rewrite and Scraper Rules](https://github.com/miniflux/v2/blob/main/docs/rules.md)
 - [Third-Party Applications]({{< relref apps >}})
 
 ## Integrations
@@ -62,7 +61,7 @@ aliases:
 - Slack
 - [Telegram]({{< relref "telegram.md" >}})
 - [Wallabag]({{< relref "wallabag.md" >}})
-- [Webhooks]({{< relref "webhooks.md" >}})
+- [Webhooks](https://github.com/miniflux/v2/blob/main/docs/webhooks.md)
 
 ## Development Guide
 
