@@ -24,7 +24,6 @@ aliases:
 
 ## User Guide
 
-- [User Interface]({{< relref ui >}})
 - [Keyboard Shortcuts]({{< relref keyboard_shortcuts >}})
 - [Filter, Rewrite and Scraper Rules]({{< relref rules >}})
 - [Third-Party Applications]({{< relref apps >}})

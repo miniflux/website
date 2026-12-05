@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Copper Kettle Engineering</title>
+  <link>http://copperkettle.example/</link>
+  <description>Notes from the engineering team at Copper Kettle.</description>
+
+  <item>
+    <title>We replaced our job queue with a single Postgres table</title>
+    <link>http://copperkettle.example/blog/postgres-job-queue</link>
+    <guid>http://copperkettle.example/blog/postgres-job-queue</guid>
+    <dc:creator>Jonas Berg</dc:creator>
+    <pubDate>{{ ago "2h5m" }}</pubDate>
+    <description><![CDATA[<p>Three message brokers later, we moved background jobs into the database we already had. <code>SELECT … FOR UPDATE SKIP LOCKED</code> did the rest.</p>]]></description>
+  </item>
+
+  <item>
+    <title>The case for boring deployment scripts</title>
+    <link>http://copperkettle.example/blog/boring-deployments</link>
+    <guid>http://copperkettle.example/blog/boring-deployments</guid>
+    <dc:creator>Ana Ferreira</dc:creator>
+    <pubDate>{{ ago "30h" }}</pubDate>
+    <description><![CDATA[<p>Our deploys are a shell script and a checklist. Nobody has been paged because of them in two years.</p>]]></description>
+  </item>
+
+  <item>
+    <title>Measuring p99 latency without lying to yourself</title>
+    <link>http://copperkettle.example/blog/p99-latency</link>
+    <guid>http://copperkettle.example/blog/p99-latency</guid>
+    <dc:creator>Jonas Berg</dc:creator>
+    <pubDate>{{ ago "72h" }}</pubDate>
+    <description><![CDATA[<p>Averaging percentiles across hosts gives you a number. It is not the number you want.</p>]]></description>
+  </item>
+
+  <item>
+    <title>Feature flags we regret</title>
+    <link>http://copperkettle.example/blog/feature-flags-we-regret</link>
+    <guid>http://copperkettle.example/blog/feature-flags-we-regret</guid>
+    <dc:creator>Ana Ferreira</dc:creator>
+    <pubDate>{{ ago "104h" }}</pubDate>
+    <description><![CDATA[<p>Every flag is a fork in your code. Some of ours have been open for three years.</p>]]></description>
+  </item>
+
+  <item>
+    <title>Notes from migrating 40 services to structured logging</title>
+    <link>http://copperkettle.example/blog/structured-logging</link>
+    <guid>http://copperkettle.example/blog/structured-logging</guid>
+    <dc:creator>Jonas Berg</dc:creator>
+    <pubDate>{{ ago "168h" }}</pubDate>
+    <description><![CDATA[<p>Key-value pairs everywhere, and a few lessons about log volume.</p>]]></description>
+  </item>
+</channel>
+</rss>
