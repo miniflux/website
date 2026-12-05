@@ -21,4 +21,4 @@ You can download precompiled binaries from the [GitHub Releases page](https://gi
 It is recommended to configure a process manager like systemd or supervisord to supervise the Miniflux daemon.
 </p>
 
-Make sure to review the list of [configuration parameters]({{< relref configuration >}}) to customize your installation.
+Make sure to review the list of [configuration parameters](https://github.com/miniflux/v2/blob/main/docs/configuration.md) to customize your installation.

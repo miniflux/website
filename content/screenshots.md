@@ -14,7 +14,7 @@ Articles are displayed with a layout and typography optimized for reading.
 
 <h2 id="keyboard-navigation">Keyboard Navigation <a class="anchor" href="#keyboard-navigation" title="Permalink">¶</a></h2>
 
-Move between entries with keyboard shortcuts: the selected entry is highlighted.
+Move between entries with keyboard shortcuts: the selected entry is highlighted. Press `?` to show all keyboard shortcuts.
 
 {{< screenshot src="/images/keyboard-navigation.png" alt="Using keyboard navigation: the selected entry is highlighted" >}}
 

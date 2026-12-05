@@ -110,4 +110,4 @@ miniflux:
     test: ["CMD", "/usr/bin/miniflux", "-healthcheck", "auto"]
 ```
 
-Make sure to review the list of [configuration parameters]({{< relref configuration >}}) to customize your installation.
+Make sure to review the list of [configuration parameters](https://github.com/miniflux/v2/blob/main/docs/configuration.md) to customize your installation.

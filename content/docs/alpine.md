@@ -53,4 +53,4 @@ Finally, start the application:
 service miniflux start
 ```
 
-Make sure to take a look at the list of [configuration parameters]({{< relref configuration >}}) to customize your installation.
+Make sure to take a look at the list of [configuration parameters](https://github.com/miniflux/v2/blob/main/docs/configuration.md) to customize your installation.
