@@ -24,7 +24,7 @@ aliases:
 ## User Guide
 
 - [Filter, Rewrite and Scraper Rules](https://github.com/miniflux/v2/blob/main/docs/rules.md)
-- [Third-Party Applications]({{< relref apps >}})
+- [Third-Party Applications]({{< relref "/apps.md" >}})
 
 ## Integrations
 
