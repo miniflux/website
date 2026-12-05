@@ -1,0 +1,31 @@
+---
+title: Third-Party Hosting and Platforms
+description: Companies that offer one-click installers or hosting for Miniflux
+url: docs/third_party_hosting.html
+aliases:
+- /docs/cloudron.html
+---
+
+<div class="warning">
+The services below are run by independent companies.
+They are not operated, reviewed, or endorsed by the Miniflux project.
+For help, contact the provider, not the Miniflux issue tracker.
+</div>
+
+To install Miniflux yourself, follow the [installation instructions]({{< ref "installation.md" >}}).
+
+<h2 id="providers">Providers <a class="anchor" href="#providers" title="Permalink">¶</a></h2>
+
+Provider   |  What it is                                                                                      |  Links
+-----------|--------------------------------------------------------------------------------------------------|--------------------------------------------------------------
+Appdonia   |  One-click app installer for your own server.                                                    |  [Miniflux page](https://appdonia.com/self-host/miniflux)
+Cloudron   |  App platform installed on your own server. The Miniflux package is maintained by the Cloudron team. |  [Install](https://cloudron.io/button.html?app=app.miniflux.cloudronapp), [Forum](https://forum.cloudron.io/category/144/miniflux), [Package source](https://git.cloudron.io/packages/miniflux-app)
+
+<h2 id="listing">Adding a Provider <a class="anchor" href="#listing" title="Permalink">¶</a></h2>
+
+To be listed, open a pull request on the [website repository](https://github.com/miniflux/website) that adds one row to the table above:
+
+- Keep the description to one neutral sentence: no pricing, rankings, or marketing claims.
+- Link to the page of your service that is about Miniflux.
+- Your users get support from you, not from the Miniflux project.
+- Entries whose links break or whose service is discontinued are removed.
