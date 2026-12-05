@@ -25,12 +25,7 @@ Read the [pull request guidelines](https://github.com/miniflux/v2/blob/main/CONT
 
 <h2 id="feature-request">Why are you not developing my feature request? <a class="anchor" href="#feature-request" title="Permalink">¶</a></h2>
 
-- Developing software takes significant time.
-- This is a free and open-source project; no one owes you anything.
-- If you need a feature, consider contributing to the project.
-- Don't expect others to work for free.
-- As mentioned earlier, the number of features is intentionally limited. Nobody likes bloatware.
-- Improving existing features takes priority over adding new ones.
+See [Why are you not developing my feature request?]({{< relref "/opinionated.md#feature-request" >}}).
 
 <h2 id="missing-feature-v2">Why is Feature X missing in Miniflux v2? <a class="anchor" href="#missing-feature-v2" title="Permalink">¶</a></h2>
 
@@ -55,9 +50,7 @@ However, keep in mind that **you will need to maintain your theme over time**; o
 
 <h2 id="plugins">Why is there no plugin system? <a class="anchor" href="#plugins" title="Permalink">¶</a></h2>
 
-- Because this software has a minimalist approach.
-- Because implementing a plugin system increases the complexity of the software.
-- Because people do not maintain their plugins after a while.
+See [Why is there no plugin system?]({{< relref "/opinionated.md#plugins" >}}).
 
 <h2 id="save-article">What does "Save this article" mean? <a class="anchor" href="#save-article" title="Permalink">¶</a></h2>
 
