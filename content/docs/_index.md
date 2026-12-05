@@ -25,42 +25,14 @@ aliases:
 
 - [Filter, Rewrite and Scraper Rules](https://github.com/miniflux/v2/blob/main/docs/rules.md)
 - [Third-Party Applications]({{< relref "/apps.md" >}})
-
-## Integrations
-
-- Apprise
-- Archive.org
-- [Betula]({{< relref "betula.md" >}})
-- Cubox
-- Discord
-- Espial
-- [Fever]({{< relref "fever.md" >}})
-- [Google Reader]({{< relref "google_reader.md" >}})
-- [Instapaper]({{< relref "instapaper.md" >}})
-- [Karakeep]({{< relref "karakeep.md" >}})
-- LinkAce
-- Linkding
-- LinkTaco
-- Linkwarden
-- [Matrix]({{< relref "matrix.md" >}})
-- [Nextflux](https://github.com/electh/nextflux/)
-- [Notion]({{< relref "notion.md" >}})
-- [Ntfy]({{< relref "ntfy.md" >}})
-- [Nunux Keeper]({{< relref "nunux_keeper.md" >}})
-- Omnivore
-- [Pinboard]({{< relref "pinboard.md" >}})
-- [Pocket]({{< relref "pocket.md" >}})
-- Pushover
-- Raindrop
-- Readeck
-- Readwise Reader
-- [RSS-Bridge]({{< relref "rss_bridge.md" >}})
-- Shaarli
-- Shiori
-- Slack
-- [Telegram]({{< relref "telegram.md" >}})
-- [Wallabag]({{< relref "wallabag.md" >}})
-- [Webhooks](https://github.com/miniflux/v2/blob/main/docs/webhooks.md)
+    - [Fever API]({{< relref "fever.md" >}})
+    - [Google Reader API]({{< relref "google_reader.md" >}})
+- [Integrations]({{< relref "integrations.md" >}})
+    - [Matrix]({{< relref "matrix.md" >}})
+    - [Ntfy]({{< relref "ntfy.md" >}})
+    - [RSS-Bridge]({{< relref "rss_bridge.md" >}})
+    - [Telegram]({{< relref "telegram.md" >}})
+    - [Webhooks](https://github.com/miniflux/v2/blob/main/docs/webhooks.md)
 
 ## Development Guide
 

@@ -57,6 +57,7 @@ App                                                                             
 <h2 id="web">Web Frontends <a class="anchor" href="#web" title="Permalink">¶</a></h2>
 
 - [Fluxjs](https://github.com/PascalNoisette/fluxjs): responsive frontend to read your feeds on mobile or desktop.
+- [Nextflux](https://github.com/electh/nextflux): web client built with React, with multiple accounts, background sync, and PWA support.
 - [ReactFlux](https://github.com/electh/ReactFlux): modern interface with themes, article search, keyboard shortcuts, and feed management.
 - [Reedux](https://reedux.app/): minimalist frontend built around gestures and multi-column layouts, also available as an Android app.
 - [Reminiflux](https://github.com/reminiflux/reminiflux): three-pane layout similar to Google Reader and Tiny Tiny RSS.
