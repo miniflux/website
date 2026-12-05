@@ -13,6 +13,7 @@ If you use the <a href="{{< ref "docker.md" >}}#docker-compose">Docker Compose e
 - [PostgreSQL Installation](#installation)
 - [Database Creation](#creation)
 - [Database Connection Parameters](#dsn)
+- [Backup and Restore](#backup)
 - [Troubleshooting](#troubleshooting)
 
 <h2 id="installation">PostgreSQL Installation <a class="anchor" href="#installation" title="Permalink">¶</a></h2>
@@ -58,6 +59,21 @@ Depending on your PostgreSQL setup, you might need to adjust the connection para
 With the URL format, special characters in the password (like <code>^</code>) must be URL encoded, otherwise you get the error <code>net/url: invalid userinfo</code>.
 The <code>key=value</code> format shown above does not have this limitation.
 </div>
+
+<h2 id="backup">Backup and Restore <a class="anchor" href="#backup" title="Permalink">¶</a></h2>
+
+All Miniflux data is stored in PostgreSQL, so backing up Miniflux means backing up its database.
+Refer to the [PostgreSQL documentation](https://www.postgresql.org/docs/current/backup.html) for all the available options.
+
+Basic SQL dump example:
+
+```bash
+# Backup
+pg_dump miniflux2 -f miniflux.dump
+
+# Restore
+psql miniflux2 < miniflux.dump
+```
 
 <h2 id="troubleshooting">Troubleshooting <a class="anchor" href="#troubleshooting" title="Permalink">¶</a></h2>
 

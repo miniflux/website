@@ -12,11 +12,14 @@ Always check for breaking changes.
 1. Export the environment variable `DATABASE_URL` if not already done.
 2. Disconnect all users by flushing all sessions: `miniflux -flush-sessions`.
 3. Stop the process.
-4. Backup your database.
+4. [Backup your database]({{< ref "database.md" >}}#backup).
 5. Verify that your backup is working.
 6. Upgrade the `miniflux` binary itself.
 7. Run database migrations: `miniflux -migrate` or set the environment variable `RUN_MIGRATIONS=1`.
 8. Start the process again.
+
+Migrations do not run automatically by default because only one process should change the database schema at a time.
+If you run several Miniflux instances, for example with a container orchestrator, run the migrations from a single one.
 
 <h2 id="deb">Debian Systems <a class="anchor" href="#deb" title="Permalink">¶</a></h2>
 

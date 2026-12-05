@@ -2,6 +2,8 @@
 title: Why Opinionated?
 description: What makes Miniflux different, and why some features are deliberately left out.
 url: opinionated.html
+aliases:
+- /faq.html
 ---
 
 Miniflux is minimalist software. **The purpose of this application is to read feeds**. _Nothing else_.

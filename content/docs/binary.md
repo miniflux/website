@@ -12,6 +12,7 @@ Make sure to [install and configure PostgreSQL]({{< ref "database.md" >}}) befor
 1. Download the binary for your system from the [GitHub Releases page](https://github.com/miniflux/v2/releases).
    The files are named after the operating system and architecture, for example `miniflux-linux-amd64`, `miniflux-linux-arm64`, `miniflux-darwin-arm64`, or `miniflux-freebsd-amd64`.
    A `.sha256` file with the checksum is published next to each binary.
+   On a Raspberry Pi, use `miniflux-linux-arm64` with a 64-bit OS, `miniflux-linux-armv7` with a 32-bit OS on a Pi 2 or later, and `miniflux-linux-armv6` on a Pi 1, Zero, or Zero W.
 2. Install it as `/usr/local/bin/miniflux`:
 
     ```bash
