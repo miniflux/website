@@ -33,7 +33,7 @@ url: features.html
 
 - Optionally disable HTTP/2 to mitigate fingerprinting.
 - Allows configuration of a custom user agent.
-- Supports adding custom cookies for specific use cases.
+- Supports adding custom cookies to feed requests (e.g., `name0=value0; name1=value1`).
 - Enables the use of proxies for enhanced privacy or bypassing restrictions.
 
 <h2 id="content-manipulation">Content Manipulation <a class="anchor" href="#content-manipulation" title="Permalink">¶</a></h2>
