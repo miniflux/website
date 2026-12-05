@@ -13,13 +13,7 @@ To activate the Fever API, go to the integration section and choose a username a
 
 ## Compatible Apps
 
-- [Reeder Classic](http://reederapp.com/classic) (iOS/macOS)
-- [Unread](https://www.goldenhillsoftware.com/unread/) (iOS)
-- [FeedMe](https://play.google.com/store/apps/details?id=com.seazon.feedme&hl=en) (Android)
-- [FocusReader](https://play.google.com/store/apps/details?id=allen.town.focus.reader) (Android)
-- [NewsFlash](https://gitlab.com/news-flash/news_flash_gtk) (Linux)
-- [Fluent Reader](https://hyliu.me/fluent-reader/) (Windows and macOS)
-- [Lire](https://lireapp.com/) (iOS/macOS) - Also requires a Miniflux API key
+The [third-party applications]({{< relref "/apps.md" >}}) page shows which apps connect with the Fever API.
 
 ## Notes
 

@@ -11,10 +11,7 @@ To activate the Google Reader API, go to the **Settings > Integrations** section
 
 ## Compatible Apps
 
-- [Capy Reader](https://capyreader.com/) (Android)
-- [NetNewsWire](https://netnewswire.com/) (iOS/macOS)
-- [Reeder Classic >= 5](http://reederapp.com/classic) (iOS/macOS)
-- [RSS Guard](https://github.com/martinrotter/rssguard)
+The [third-party applications]({{< relref "/apps.md" >}}) page shows which apps connect with the Google Reader API.
 
 ## Notes
 
