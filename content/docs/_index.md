@@ -67,6 +67,6 @@ aliases:
 
 ## Development Guide
 
-- [Development Guide]({{< relref development >}})
-- [Internationalization]({{< relref i18n >}})
+- [Development Guide](https://github.com/miniflux/v2/blob/main/CONTRIBUTING.md)
+- [Internationalization](https://github.com/miniflux/v2/blob/main/internal/locale/README.md)
 - [API reference]({{< relref api >}})
