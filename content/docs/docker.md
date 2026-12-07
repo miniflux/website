@@ -9,7 +9,6 @@ This document describes how to run Miniflux with Docker.
 - [Docker Compose](#docker-compose)
 - [How to Run the Container Manually](#docker)
 - [Images, Architectures, and Tags](#registries)
-- [Weeny Cloud](#weeny-cloud)
 
 <h2 id="docker-compose">Docker Compose <a class="anchor" href="#docker-compose" title="Permalink">¶</a></h2>
 
@@ -122,7 +121,3 @@ Docker images are published to three different container registries:
 It is recommended to pin a specific version to avoid unexpected updates. The list of versions is on the [releases page](/releases.html).
 
 Make sure to review the list of [configuration parameters](https://github.com/miniflux/v2/blob/main/docs/configuration.md) to customize your installation.
-
-<h2 id="weeny-cloud">Weeny Cloud <a class="anchor" href="#weeny-cloud" title="Permalink">¶</a></h2>
-
-Use the [Weeny Cloud template](https://weeny.cloud/deploy/miniflux) to run Miniflux and PostgreSQL together on your own VM. Open the HTTPS address and sign in with the generated credentials.
