@@ -1,13 +1,13 @@
 ---
 title: Miniflux - Minimalist and Opinionated Feed Reader
-description: Miniflux is a minimalist and opinionated feed reader
+description: Miniflux is a minimalist and opinionated feed reader for RSS, Atom, and JSON Feed. It is free, open source, and self-hosted.
 ---
 
 <article id="overview">
     <h1>Miniflux</h1>
-    <p><em>Miniflux is a minimalist and opinionated feed reader.</em></p>
+    <p><em>Miniflux is a minimalist and opinionated feed reader for RSS, Atom, and JSON Feed.</em></p>
     <figure>
-        <img src="/images/overview.png" alt="Miniflux Overview" title="Screenshot of the unread page">
+        {{< screenshot src="/images/overview.png" alt="Miniflux showing a list of unread entries" >}}
     </figure>
 </article>
 <nav id="toc">
@@ -15,14 +15,15 @@ description: Miniflux is a minimalist and opinionated feed reader
         <li><a href="opinionated.html">Why Opinionated?</a></li>
         <li><a href="features.html">Features</a></li>
         <li><a href="screenshots.html">Screenshots</a></li>
-        <li><a href="releases.html">Releases and Downloads</a> (<a href="/feed.xml">Feed</a>)</li>
+        <li><a href="docs/installation.html">Installation</a></li>
+        <li><a href="docs/index.html">Documentation</a></li>
+        <li><a href="apps.html">Third-Party Applications</a></li>
+        <li><a href="releases.html">Releases and Downloads</a> (latest: {{< latest-release >}}, <a href="/feed.xml">Feed</a>)</li>
+        <li><a href="miniflux.1.html">Man Page</a></li>
         <li><a href="https://github.com/miniflux/v2/issues">Issue Tracker</a></li>
         <li><a href="https://github.com/orgs/miniflux/discussions">Forum</a></li>
         <li><a href="https://github.com/miniflux">Git Repositories</a></li>
         <li><a href="#donations">Donations</a></li>
-        <li><a href="miniflux.1.html">Man Page</a></li>
-        <li><a href="docs/index.html">Documentation</a></li>
-        <li><a href="faq.html">Frequently Asked Questions</a></li>
         <li>
             <strong><a href="hosting.html">Paid Hosting</a></strong> <small>($15/year)</small>
             <ul>
@@ -70,10 +71,16 @@ description: Miniflux is a minimalist and opinionated feed reader
             Miniflux automatically removes pixel trackers, eliminates tracking parameters from URLs, uses a media proxy to prevent third-party tracking, and does not forward any referrer.
             There is absolutely no telemetry or advertising.
         </dd>
+        <dt>Works with your favorite apps</dt>
+        <dd>
+            Read your feeds on your phone or desktop with <a href="apps.html">third-party applications</a>
+            that use the <a href="docs/fever.html">Fever</a>, <a href="docs/google_reader.html">Google Reader</a>, or <a href="docs/api.html">REST</a> API.
+            Send articles to more than 25 <a href="docs/integrations.html">services</a>, such as Wallabag, Readwise Reader, or Telegram.
+        </dd>
         <dt>Super simple installation</dt>
         <dd>
-            Miniflux is compiled statically without external dependencies. Drop the binary on your server, and you're done.
-            You can also use the RPM/Debian package or the Docker image.
+            Miniflux is a single statically compiled binary. Its only dependency is a PostgreSQL database.
+            Official Debian and RPM packages and a Docker image are also available: see the <a href="docs/installation.html">installation instructions</a>.
         </dd>
         <dt>Free, open source, and self-hosted</dt>
         <dd>
@@ -86,17 +93,18 @@ description: Miniflux is a minimalist and opinionated feed reader
 
     <p>Do you like Miniflux? Consider making a donation.</p>
 
-    <h3><img height="18px" src="/images/liberapay_logo_white-on-yellow.svg" alt="Liberapay Logo"> Liberapay</h3>
+    <h3><img height="18" src="/images/liberapay_logo_white-on-yellow.svg" alt=""> Liberapay</h3>
     <p>Visit <a href="https://en.liberapay.com/Miniflux/">Miniflux's profile on Liberapay</a>.</p>
 
     <h3>PayPal</h3>
-    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-        <input type="hidden" name="cmd" value="_s-xclick">
-        <input type="hidden" name="hosted_button_id" value="JDEP88DQJ632E">
-        <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" alt="PayPal - The safer, easier way to pay online!">
-    </form>
+    <p>Make a <a href="https://www.paypal.com/donate/?hosted_button_id=JDEP88DQJ632E">donation with PayPal</a>.</p>
 </article>
 <article>
     <h2 id="credits">Credits <a class="anchor" href="#credits" title="Permalink">¶</a></h2>
-    <p>Miniflux is developed by Frédéric Guillot.</p>
+    <p>
+        Miniflux is developed by Frédéric Guillot, with the help of
+        <a href="https://github.com/miniflux/v2/graphs/contributors">hundreds of contributors</a>
+        who write code, translations, and <a href="https://github.com/miniflux/website/graphs/contributors">documentation</a>.
+        Thank you!
+    </p>
 </article>

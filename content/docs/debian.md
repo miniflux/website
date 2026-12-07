@@ -4,71 +4,70 @@ description: Instructions to install Miniflux on Debian GNU/Linux
 url: docs/debian.html
 ---
 
-- [Installing the Debian Package Manually](#debian-package)
-- [Installing the Debian Package from the APT Repo](#apt-repo)
-- [Configuring Miniflux](#configuration)
+This document describes how to install the official Miniflux package on Debian, Ubuntu, Raspberry Pi OS, and other Debian-based distributions.
 
-You must have Debian >= 8 or Ubuntu >= 16.04.
-
-When using the Debian package, the Miniflux daemon is supervised by systemd.
+The package is available for `amd64`, `arm64`, `armhf` (32-bit Raspberry Pi), and `riscv64`.
+The Miniflux daemon is supervised by systemd.
 
 Make sure to [install and configure PostgreSQL]({{< ref "database.md" >}}) before installing Miniflux.
 
-<h2 id="debian-package">Installing Miniflux with the Debian package <a class="anchor" href="#debian-package" title="Permalink">¶</a></h2>
-
-1. Download the Debian package from the [GitHub Releases page](https://github.com/miniflux/v2/releases).
-2. Install the Debian package: `dpkg -i miniflux_2.0.13_amd64.deb`.
+- [Installing Miniflux from the APT Repository](#apt-repo) (recommended)
+- [Installing the Debian Package Manually](#debian-package)
+- [Configuring Miniflux](#configuration)
 
 <h2 id="apt-repo">Installing Miniflux from the APT Repository <a class="anchor" href="#apt-repo" title="Permalink">¶</a></h2>
 
-You can configure APT to use the Miniflux repository.
-To start, create a `miniflux.list` file in the `/etc/apt/sources.list.d` directory.
-You will need sudo access to make these changes:
+With the APT repository, Miniflux is upgraded along with the rest of your system.
 
-Here is a basic template for `/etc/apt/sources.list.d/miniflux.list`:
-
-```
-deb [trusted=yes lang=none] https://repo.miniflux.app/apt/ /
-```
-
-Or run this one-liner:
+Add the repository:
 
 ```bash
 echo "deb [trusted=yes lang=none] https://repo.miniflux.app/apt/ /" | sudo tee /etc/apt/sources.list.d/miniflux.list > /dev/null
 ```
 
-Update the list of packages:
+Update the list of packages and install Miniflux:
 
 ```bash
-apt update
+sudo apt update
+sudo apt install miniflux
 ```
 
-Then install the package:
+Then [configure Miniflux](#configuration).
 
-```bash
-apt install miniflux
-```
+<h2 id="debian-package">Installing the Debian Package Manually <a class="anchor" href="#debian-package" title="Permalink">¶</a></h2>
 
-To upgrade Miniflux, run `apt upgrade miniflux`, and don't forget to run the database migrations.
+1. Download the package for your architecture from the [GitHub Releases page](https://github.com/miniflux/v2/releases), for example `miniflux_2.x.x_amd64.deb`.
+2. Install the package: `sudo apt install ./miniflux_2.x.x_amd64.deb`.
 
-<div class="warning">
-The previous repository URL <code>https://apt.miniflux.app/</code> is deprecated in favor of <code>https://repo.miniflux.app/apt/</code>.
-</div>
+Then [configure Miniflux](#configuration).
 
 <h2 id="configuration">Configuring Miniflux <a class="anchor" href="#configuration" title="Permalink">¶</a></h2>
 
-1. Define the environment variable `DATABASE_URL` in `/etc/miniflux.conf`.
-2. Run the SQL migrations manually: `miniflux -migrate -config-file /etc/miniflux.conf`, or set the variable `RUN_MIGRATIONS=1` in `/etc/miniflux.conf`.
-3. Create an admin user: `miniflux -create-admin -config-file /etc/miniflux.conf`.
-4. Restart the process: `systemctl restart miniflux`.
-5. Check the process status: `systemctl status miniflux`.
+1. Set `DATABASE_URL` in `/etc/miniflux.conf`, for example:
 
-Since Miniflux v2.0.25, the Debian package is available for multiple architectures: `amd64`, `arm64`, and `armhf`.
-This makes it very easy to install Miniflux on a Raspberry Pi.
+    ```bash
+    DATABASE_URL=user=miniflux password=secret dbname=miniflux2 sslmode=disable
+    ```
+
+2. Create the database schema: `sudo miniflux -migrate -config-file /etc/miniflux.conf`.
+3. Create an admin user: `sudo miniflux -create-admin -config-file /etc/miniflux.conf`.
+4. Restart the service: `sudo systemctl restart miniflux`.
+5. Check that it is running: `systemctl status miniflux`.
+6. Open `http://127.0.0.1:8080/` on the server and sign in with your admin account.
+
+Miniflux only listens on `127.0.0.1:8080` by default.
+To reach it from other machines, put a [reverse proxy]({{< relref "howto" >}}#reverse-proxy) in front of it or change `LISTEN_ADDR` in `/etc/miniflux.conf`.
 
 <p class="info">
 Systemd reads the environment variables from the file <code>/etc/miniflux.conf</code>.
 You must restart the service to apply the new values.
 </p>
 
-Make sure to review the list of [configuration parameters]({{< relref configuration >}}) to customize your installation.
+The configuration file installed by the package sets `RUN_MIGRATIONS=1`, so database migrations run automatically when the service restarts after an upgrade.
+Read [Upgrading Miniflux]({{< relref "upgrade" >}}) before upgrading.
+
+Make sure to review the list of [configuration parameters](https://github.com/miniflux/v2/blob/main/docs/configuration.md) to customize your installation.
+
+<div class="warning">
+The previous repository URL <code>https://apt.miniflux.app/</code> is deprecated in favor of <code>https://repo.miniflux.app/apt/</code>.
+</div>

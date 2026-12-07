@@ -294,6 +294,20 @@ img {
     border: 1px solid var(--img-border-color);
 }
 
+/* Screenshots have width and height attributes: keep their aspect ratio when scaled down. */
+img.screenshot {
+    height: auto;
+}
+
+.screenshot-pair {
+    display: flex;
+    gap: 20px;
+}
+
+.screenshot-pair img {
+    min-width: 0;
+}
+
 .breadcrumb {
     font-size: 0.9em;
     margin-bottom: 10px;

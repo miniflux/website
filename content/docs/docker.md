@@ -4,40 +4,78 @@ description: Instructions to install Miniflux with Docker
 url: docs/docker.html
 ---
 
-This document describes how to use the Docker images of Miniflux.
+This document describes how to run Miniflux with Docker.
 
-- [Container Registries](#registries)
-- [How to Run the Container Manually](#docker)
 - [Docker Compose](#docker-compose)
+- [How to Run the Container Manually](#docker)
+- [Images, Architectures, and Tags](#registries)
 - [Weeny Cloud](#weeny-cloud)
 
-<h2 id="registries">Container Registries <a class="anchor" href="#registries" title="Permalink">¶</a></h2>
+<h2 id="docker-compose">Docker Compose <a class="anchor" href="#docker-compose" title="Permalink">¶</a></h2>
 
-**Docker Registries:**
+Docker Compose starts Miniflux and its PostgreSQL database together. This is the fastest way to get started.
 
-Docker images are published to three different container registries:
+1. Save this file as `compose.yaml`:
 
-- [Docker Hub Registry](https://hub.docker.com/r/miniflux/miniflux): `docker.io/miniflux/miniflux`
-- [GitHub Container Registry](https://github.com/miniflux/v2/pkgs/container/miniflux): `ghcr.io/miniflux/miniflux`
-- [Quay.io RedHat Container Registry](https://quay.io/repository/miniflux/miniflux): `quay.io/miniflux/miniflux`
+    ```yaml
+    services:
+      miniflux:
+        image: miniflux/miniflux:latest
+        ports:
+          - "80:8080"
+        depends_on:
+          db:
+            condition: service_healthy
+        environment:
+          - DATABASE_URL=postgres://miniflux:secret@db/miniflux?sslmode=disable
+          - RUN_MIGRATIONS=1
+          - CREATE_ADMIN=1
+          - ADMIN_USERNAME=admin
+          - ADMIN_PASSWORD=test123
+      db:
+        image: postgres:18
+        environment:
+          - POSTGRES_USER=miniflux
+          - POSTGRES_PASSWORD=secret
+          - POSTGRES_DB=miniflux
+        volumes:
+          # You may have to adjust the volume path depending on the version of Postgres
+          # Postgres 18 uses /var/lib/postgresql
+          # Postgres 17 and below uses /var/lib/postgresql/data
+          # See https://hub.docker.com/_/postgres#pgdata
+          - miniflux-db:/var/lib/postgresql
+        healthcheck:
+          test: ["CMD", "pg_isready", "-U", "miniflux"]
+          interval: 10s
+          start_period: 30s
+    volumes:
+      miniflux-db:
+    ```
 
-**Docker Architectures:**
+2. Replace the example passwords. The database password `secret` appears twice and both values must match. `test123` is the password of your admin account.
+3. Start the containers: `docker compose up -d`.
+4. Open `http://localhost/` and sign in with the `ADMIN_USERNAME` and `ADMIN_PASSWORD` values.
 
-- `amd64`
-- `arm64`
-- `arm/v7`
-- `arm/v6`
-- `riscv64`
+What the Miniflux variables do:
 
-**Docker Tags Naming Convention:**
+- `DATABASE_URL` defines the database connection parameters.
+- `RUN_MIGRATIONS=1` runs the SQL migrations automatically.
+- `CREATE_ADMIN`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD` create the first admin user. You can remove them after the first start.
 
-- `latest`: Latest stable version
-- `2.0.25`: Specific version
-- `nightly`: Development version
+You can also configure an optional health check for Miniflux:
 
-It is recommended to use a pinned version to avoid unexpected updates.
+```yaml
+miniflux:
+  image: miniflux/miniflux:latest
+  healthcheck:
+    test: ["CMD", "/usr/bin/miniflux", "-healthcheck", "auto"]
+```
+
+There are more examples in the Git repository with Traefik and Caddy: https://github.com/miniflux/v2/tree/main/contrib/docker-compose
 
 <h2 id="docker">How to Run the Container Manually <a class="anchor" href="#docker" title="Permalink">¶</a></h2>
+
+Without Docker Compose, you need a PostgreSQL database first. See [Database Configuration]({{< ref "database.md" >}}).
 
 Pull the image and run the container:
 
@@ -53,68 +91,38 @@ docker run -d \
   docker.io/miniflux/miniflux:latest
 ```
 
-The command above will run the migrations and set up a new admin account with the chosen username and password.
+The command above runs the migrations and creates an admin account with the chosen username and password.
 
-Once the container is started, you should be able to access the application on the exposed port, which is port 80 in this example.
+Once the container is started, open `http://localhost/` (port 80 in this example) and sign in.
 
-<h2 id="docker-compose">Docker Compose <a class="anchor" href="#docker-compose" title="Permalink">¶</a></h2>
+<h2 id="registries">Images, Architectures, and Tags <a class="anchor" href="#registries" title="Permalink">¶</a></h2>
 
-Here is an example of a Docker Compose file:
+**Container Registries:**
 
-```yaml
-services:
-  miniflux:
-    image: miniflux/miniflux:latest
-    ports:
-      - "80:8080"
-    depends_on:
-      db:
-        condition: service_healthy
-    environment:
-      - DATABASE_URL=postgres://miniflux:secret@db/miniflux?sslmode=disable
-      - RUN_MIGRATIONS=1
-      - CREATE_ADMIN=1
-      - ADMIN_USERNAME=admin
-      - ADMIN_PASSWORD=test123
-  db:
-    image: postgres:18
-    environment:
-      - POSTGRES_USER=miniflux
-      - POSTGRES_PASSWORD=secret
-      - POSTGRES_DB=miniflux
-    volumes:
-      # You may have to adjust the volume path depending on the version of Postgres
-      # Postgres 18 uses /var/lib/postgresql
-      # Postgres 17 and below uses /var/lib/postgresql/data
-      # See https://hub.docker.com/_/postgres#pgdata
-      - miniflux-db:/var/lib/postgresql
-    healthcheck:
-      test: ["CMD", "pg_isready", "-U", "miniflux"]
-      interval: 10s
-      start_period: 30s
-volumes:
-  miniflux-db:
-```
+Docker images are published to three different container registries:
 
-- `DATABASE_URL` defines the database connection parameters.
-- `RUN_MIGRATIONS=1` runs the SQL migrations automatically.
-- `CREATE_ADMIN`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD` allow the creation of the first admin user. These can be removed after the first initialization.
+- [Docker Hub Registry](https://hub.docker.com/r/miniflux/miniflux): `docker.io/miniflux/miniflux`
+- [GitHub Container Registry](https://github.com/miniflux/v2/pkgs/container/miniflux): `ghcr.io/miniflux/miniflux`
+- [Quay.io RedHat Container Registry](https://quay.io/repository/miniflux/miniflux): `quay.io/miniflux/miniflux`
 
-There are more examples in the Git repository with Traefik and Caddy: https://github.com/miniflux/v2/tree/main/contrib/docker-compose
+**Architectures:**
 
-You can also configure an optional health check in your Docker Compose file:
+- `amd64`
+- `arm64`
+- `arm/v7`
+- `arm/v6`
+- `riscv64`
 
-```yaml
-miniflux:
-  image: miniflux/miniflux:latest
-  healthcheck:
-    test: ["CMD", "/usr/bin/miniflux", "-healthcheck", "auto"]
-```
+**Tags:**
 
-Make sure to review the list of [configuration parameters]({{< relref configuration >}}) to customize your installation.
+- `latest`: Latest stable version
+- `2.3.6`: Specific version
+- `nightly`: Development version
+
+It is recommended to pin a specific version to avoid unexpected updates. The list of versions is on the [releases page](/releases.html).
+
+Make sure to review the list of [configuration parameters](https://github.com/miniflux/v2/blob/main/docs/configuration.md) to customize your installation.
 
 <h2 id="weeny-cloud">Weeny Cloud <a class="anchor" href="#weeny-cloud" title="Permalink">¶</a></h2>
 
-[![Deploy on Weeny Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/miniflux)
-
-The template runs Miniflux and PostgreSQL together and generates an owner password. The reader opens on a private HTTPS URL.
+Use the [Weeny Cloud template](https://weeny.cloud/deploy/miniflux) to run Miniflux and PostgreSQL together on your own VM. Open the HTTPS address and sign in with the generated credentials.

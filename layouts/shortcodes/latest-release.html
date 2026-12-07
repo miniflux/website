@@ -1,0 +1,9 @@
+{{- /*
+  Links to the most recent release notes, so the homepage shows the latest
+  version without being edited for each release.
+
+  Usage: {{< latest-release >}}
+*/ -}}
+{{- range first 1 (where site.RegularPages "Section" "releases").ByDate.Reverse -}}
+<a href="{{ .RelPermalink }}">{{ .File.ContentBaseName }}</a>
+{{- end -}}

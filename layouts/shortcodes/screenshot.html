@@ -1,0 +1,29 @@
+{{- /*
+  Displays a screenshot taken by scripts/screenshots.
+
+  The images are captured at twice their display size, so they stay sharp on
+  high-density screens. When a "-dark.png" variant exists, it is shown to
+  visitors whose system prefers a dark color scheme, like the rest of the site.
+  With pair="true", the light and dark variants are shown side by side instead.
+
+  Usage: {{< screenshot src="/images/overview.png" alt="Unread entries" >}}
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" -}}
+{{- $dark := replaceRE `\.png$` "-dark.png" $src -}}
+{{- $size := images.Config (path.Join "static" $src) -}}
+{{- $width := div $size.Width 2 -}}
+{{- $height := div $size.Height 2 -}}
+{{- if eq (.Get "pair") "true" -}}
+<div class="screenshot-pair">
+    <img class="screenshot" src="{{ $src }}" alt="{{ $alt }} (light theme)" width="{{ $width }}" height="{{ $height }}">
+    <img class="screenshot" src="{{ $dark }}" alt="{{ $alt }} (dark theme)" width="{{ $width }}" height="{{ $height }}">
+</div>
+{{- else -}}
+<picture>
+    {{- if fileExists (path.Join "static" $dark) }}
+    <source srcset="{{ $dark }}" media="(prefers-color-scheme: dark)">
+    {{- end }}
+    <img class="screenshot" src="{{ $src }}" alt="{{ $alt }}" width="{{ $width }}" height="{{ $height }}">
+</picture>
+{{- end -}}
