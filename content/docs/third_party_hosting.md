@@ -23,6 +23,7 @@ Cloudron   |  App platform installed on your own server. The Miniflux package is
 Cloudzy    |  One-click app image that deploys Miniflux with Docker Compose on a VPS you rent from Cloudzy. |  [Miniflux page](https://cloudzy.com/marketplace/miniflux)
 Hostinger  |  One-click Docker template that deploys Miniflux on a VPS you rent from Hostinger.             |  [Miniflux page](https://www.hostinger.com/applications/miniflux)
 NodeRings  |  One-click deploy of Miniflux on a VPS from a choice of independent providers.  |  [Miniflux page](https://noderings.com/deploy/miniflux)
+Pethost    |  Hosting platform for Docker Compose projects; a one-click template runs Miniflux and PostgreSQL. |  [Miniflux page](https://pethost.dev/templates/miniflux/)
 Weeny Cloud |  One-click Docker template that runs Miniflux and PostgreSQL on a VM you administer.         |  [Miniflux page](https://weeny.cloud/deploy/miniflux)
 
 <h2 id="listing">Adding a Provider <a class="anchor" href="#listing" title="Permalink">¶</a></h2>
