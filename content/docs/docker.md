@@ -14,6 +14,10 @@ This document describes how to run Miniflux with Docker.
 
 Docker Compose starts Miniflux and its PostgreSQL database together. This is the fastest way to get started.
 
+By default, Miniflux **permanently deletes** read entries older than 60 days and unread entries older than 180 days.
+It keeps bookmarked and shared entries.
+To disable automatic deletion, add [`CLEANUP_ARCHIVE_READ_DAYS=-1`](https://github.com/miniflux/v2/blob/main/docs/configuration.md#cleanup_archive_read_days) and [`CLEANUP_ARCHIVE_UNREAD_DAYS=-1`](https://github.com/miniflux/v2/blob/main/docs/configuration.md#cleanup_archive_unread_days) to the `environment` list of the `miniflux` service below.
+
 1. Save this file as `compose.yaml`:
 
     ```yaml
