@@ -18,6 +18,7 @@ To learn what is deliberately left out, and why, see [Why Opinionated?]({{< relr
 - Organizes articles using categories and bookmarks.
 - Shows the estimated reading time of each article.
 - Marks articles as read manually, when you view them, or when audio and video playback is almost complete.
+- Automatically deletes old entries after a [configurable number of days](https://github.com/miniflux/v2/blob/main/docs/configuration.md#cleanup_archive_read_days).
 - Shares individual articles publicly, or through your device's share menu.
 - Fetches website icons (favicons).
 - Provides full-text search (powered by PostgreSQL).
