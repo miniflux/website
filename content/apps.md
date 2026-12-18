@@ -49,6 +49,7 @@ App                                                                             
 [ReadKit](https://readkit.app/)                                                        | iOS, macOS                               |                                      | Freemium, proprietary
 [Reeder Classic](http://reederapp.com/classic)                                         | iOS, macOS                               | Fever API or Google Reader API       | Paid, proprietary
 [Reedux](https://reedux.app/)                                                          | Android, web                             |                                      | Free, proprietary
+[Rex](https://github.com/reo-sam/rex-rss)                                              | Android, Windows, Linux                  | Miniflux API                         | Open source
 [RSS Guard](https://github.com/martinrotter/rssguard)                                  | Windows, macOS, Linux, BSD, OS/2         | Google Reader API                    | Open source
 [Skim](https://skim.pnut.pl/)                                                          | Android                                  | Miniflux API                         | Paid, proprietary
 [SmartRSS](https://vinsonguo.github.io/introducing-smartrss)                           | iOS, Android, Windows, macOS, Linux      |                                      | Freemium, proprietary
