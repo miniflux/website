@@ -39,7 +39,7 @@ App                                                                             
 [Lire](https://lireapp.com/)                                                           | iOS, macOS                               | Fever API and Miniflux API (both)    | Paid, proprietary
 [Microflux](https://github.com/ConstantinCezarBegu/Microflux)                          | Android                                  | Miniflux API                         | Open source
 [Miniflutt](https://github.com/DocMarty84/miniflutt)                                   | Android                                  | Miniflux API                         | Open source
-[NetNewsWire](https://netnewswire.com/)                                                | iOS, macOS                               | Google Reader API                    | Open source
+[NetNewsWire](https://netnewswire.com/)                                                | iOS, macOS                               | Miniflux API or Google Reader API    | Open source
 [Newsairy](https://qebapps.statichost.page/newsairy/)                                  | iOS, macOS                               |                                      | Freemium, proprietary (Miniflux sync is paid)
 [Newsboat](https://newsboat.org/)                                                      | Terminal (Linux, macOS, BSD)             | Miniflux API                         | Open source
 [NewsFlash](https://gitlab.com/news-flash/news_flash_gtk)                              | Linux                                    | Miniflux API                         | Open source
