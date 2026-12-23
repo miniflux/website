@@ -61,6 +61,7 @@ Nix           |  https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/mi/mi
   Put a [reverse proxy]({{< relref "howto" >}}#reverse-proxy) in front of it, or change [`LISTEN_ADDR`](https://github.com/miniflux/v2/blob/main/docs/configuration.md#listen_addr).
   The Docker image listens on all interfaces.
 - Serve Miniflux over HTTPS, for example with [Let's Encrypt]({{< relref "howto" >}}#lets-encrypt).
+- Entries are deleted on a schedule: read entries after 60 days and unread entries after 180 days by default, while bookmarked and shared entries are kept. Archived entries are removed from the database and cannot be imported again, so adjust [`CLEANUP_ARCHIVE_READ_DAYS`](https://github.com/miniflux/v2/blob/main/docs/configuration.md#cleanup_archive_read_days) and [`CLEANUP_ARCHIVE_UNREAD_DAYS`](https://github.com/miniflux/v2/blob/main/docs/configuration.md#cleanup_archive_unread_days) before you rely on Miniflux to keep old entries.
 - Review the [configuration parameters](https://github.com/miniflux/v2/blob/main/docs/configuration.md) and read how to [upgrade Miniflux]({{< relref "upgrade" >}}).
 
 Some companies offer one-click installers or hosting for Miniflux. They are not maintained by the Miniflux project: see [Third-Party Hosting and Platforms]({{< ref "third_party_hosting.md" >}}).
