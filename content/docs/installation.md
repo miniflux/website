@@ -25,10 +25,6 @@ Pick one of the installation methods below. If you are not sure, start with Dock
 3. Start Miniflux and its database: `docker compose up -d`.
 4. Open `http://localhost/` and sign in with the admin username and password you chose.
 
-By default, Miniflux **permanently deletes** read entries older than 60 days and unread entries older than 180 days.
-Miniflux measures age from the time it first saves an entry. It keeps bookmarked and shared entries.
-To disable automatic deletion, set [`CLEANUP_ARCHIVE_READ_DAYS=-1`](https://github.com/miniflux/v2/blob/main/docs/configuration.md#cleanup_archive_read_days) and [`CLEANUP_ARCHIVE_UNREAD_DAYS=-1`](https://github.com/miniflux/v2/blob/main/docs/configuration.md#cleanup_archive_unread_days).
-
 <h2 id="packages">Official Installation Methods <a class="anchor" href="#packages" title="Permalink">¶</a></h2>
 
 These methods are maintained by the Miniflux project and are updated with every release.
@@ -65,6 +61,9 @@ Nix           |  https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/mi/mi
   Put a [reverse proxy]({{< relref "howto" >}}#reverse-proxy) in front of it, or change [`LISTEN_ADDR`](https://github.com/miniflux/v2/blob/main/docs/configuration.md#listen_addr).
   The Docker image listens on all interfaces.
 - Serve Miniflux over HTTPS, for example with [Let's Encrypt]({{< relref "howto" >}}#lets-encrypt).
+- By default, Miniflux **permanently deletes** read entries older than 60 days and unread entries older than 180 days, counted from when it first saved them.
+  Bookmarked and shared entries are kept. Deleted entries are not imported again.
+  To disable automatic deletion, set [`CLEANUP_ARCHIVE_READ_DAYS=-1`](https://github.com/miniflux/v2/blob/main/docs/configuration.md#cleanup_archive_read_days) and [`CLEANUP_ARCHIVE_UNREAD_DAYS=-1`](https://github.com/miniflux/v2/blob/main/docs/configuration.md#cleanup_archive_unread_days).
 - Review the [configuration parameters](https://github.com/miniflux/v2/blob/main/docs/configuration.md) and read how to [upgrade Miniflux]({{< relref "upgrade" >}}).
 
 Some companies offer one-click installers or hosting for Miniflux. They are not maintained by the Miniflux project: see [Third-Party Hosting and Platforms]({{< ref "third_party_hosting.md" >}}).
