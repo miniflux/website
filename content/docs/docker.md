@@ -115,7 +115,7 @@ Docker images are published to three different container registries:
 **Tags:**
 
 - `latest`: Latest stable version
-- `2.3.6`: Specific version
+- `2.3.7`: Specific version
 - `nightly`: Development version
 
 It is recommended to pin a specific version to avoid unexpected updates. The list of versions is on the [releases page](/releases.html).

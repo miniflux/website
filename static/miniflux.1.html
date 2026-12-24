@@ -167,6 +167,9 @@
 </dl>
 <dl class="Bl-tag">
   <dt></dt>
+  <dd>Usernames cannot be changed while this option is set, because the proxy
+      finds the account by username.</dd>
+  <dt></dt>
   <dd>Default is empty.</dd>
 </dl>
 <dl class="Bl-tag">
@@ -463,9 +466,12 @@
 <dl class="Bl-tag">
   <dt id="HTTP_CLIENT_PROXY"><a class="permalink" href="#HTTP_CLIENT_PROXY"><b>HTTP_CLIENT_PROXY</b></a></dt>
   <dd>Proxy URL to use when the &quot;Fetch via proxy&quot; feed option is
-      enabled.</dd>
+      enabled. For example: http://127.0.0.1:8888.</dd>
 </dl>
 <dl class="Bl-tag">
+  <dt></dt>
+  <dd>To fetch all feeds through a proxy, set the environment variables
+      <b>HTTP_PROXY</b>, <b>HTTPS_PROXY</b>, and <b>NO_PROXY</b> instead.</dd>
   <dt></dt>
   <dd>Default is empty.</dd>
 </dl>
@@ -491,7 +497,9 @@
 </dl>
 <dl class="Bl-tag">
   <dt id="HTTP_SERVER_MAX_BODY_SIZE"><a class="permalink" href="#HTTP_SERVER_MAX_BODY_SIZE"><b>HTTP_SERVER_MAX_BODY_SIZE</b></a></dt>
-  <dd>Maximum body size for incoming HTTP requests in Mebibyte (MiB).</dd>
+  <dd>Maximum body size for incoming HTTP requests in Mebibyte (MiB). Larger
+      requests are rejected. Increase this value if you upload larger files,
+      such as big OPML imports.</dd>
 </dl>
 <dl class="Bl-tag">
   <dt></dt>
@@ -611,6 +619,18 @@
 <dl class="Bl-tag">
   <dt></dt>
   <dd>Default is empty, Miniflux does the proxying.</dd>
+</dl>
+<dl class="Bl-tag">
+  <dt id="MEDIA_PROXY_HTTP_CLIENT_PROXY"><a class="permalink" href="#MEDIA_PROXY_HTTP_CLIENT_PROXY"><b>MEDIA_PROXY_HTTP_CLIENT_PROXY</b></a></dt>
+  <dd>Proxy URL to use when the media proxy fetches remote media. For example:
+      http://127.0.0.1:8888.</dd>
+</dl>
+<dl class="Bl-tag">
+  <dt></dt>
+  <dd>The feed &quot;Fetch via proxy&quot; option and <b>HTTP_CLIENT_PROXY</b>
+      don't apply to the media proxy.</dd>
+  <dt></dt>
+  <dd>Default is empty.</dd>
 </dl>
 <dl class="Bl-tag">
   <dt id="MEDIA_PROXY_HTTP_CLIENT_TIMEOUT"><a class="permalink" href="#MEDIA_PROXY_HTTP_CLIENT_TIMEOUT"><b>MEDIA_PROXY_HTTP_CLIENT_TIMEOUT</b></a></dt>
@@ -790,6 +810,9 @@
 </dl>
 <dl class="Bl-tag">
   <dt></dt>
+  <dd>Miniflux appends /.well-known/openid-configuration to this URL. Don't
+      include it.</dd>
+  <dt></dt>
   <dd>Default is empty.</dd>
 </dl>
 <dl class="Bl-tag">
@@ -924,7 +947,9 @@
 </dl>
 <dl class="Bl-tag">
   <dt id="SCHEDULER_ROUND_ROBIN_MAX_INTERVAL"><a class="permalink" href="#SCHEDULER_ROUND_ROBIN_MAX_INTERVAL"><b>SCHEDULER_ROUND_ROBIN_MAX_INTERVAL</b></a></dt>
-  <dd>Maximum interval in minutes for the round robin scheduler.</dd>
+  <dd>Maximum interval in minutes for the round robin scheduler. It limits the
+      interval set by the feed TTL or by the Retry-After, Cache-Control, and
+      Expires headers.</dd>
 </dl>
 <dl class="Bl-tag">
   <dt></dt>
@@ -1046,6 +1071,8 @@ RUN_MIGRATIONS=1 CREATE_ADMIN=1 ADMIN_USERNAME=admin \
 <h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
   ALSO</a></h1>
 <p class="Pp">Online documentation: https://miniflux.app/docs/</p>
+<p class="Pp">Reference documentation:
+    https://github.com/miniflux/v2/tree/main/docs</p>
 <p class="Pp"></p>
 </section>
 <section class="Sh">
@@ -1061,7 +1088,7 @@ RUN_MIGRATIONS=1 CREATE_ADMIN=1 ADMIN_USERNAME=admin \
 </div>
 <table class="foot">
   <tr>
-    <td class="foot-date">October 31, 2026</td>
+    <td class="foot-date">December 8, 2026</td>
     <td class="foot-os">&#x00A0;</td>
   </tr>
 </table>

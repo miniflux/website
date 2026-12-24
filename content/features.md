@@ -22,7 +22,7 @@ To learn what is deliberately left out, and why, see [Why Opinionated?]({{< relr
 - Fetches website icons (favicons).
 - Provides full-text search (powered by PostgreSQL).
 - Supports multiple users, with administrator accounts to manage them.
-- Available in 24 languages: Arabic, Chinese (Simplified and Traditional), Dutch, English (US), Finnish, French, Galician, German, Greek, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazilian), Romanian, Russian, Spanish, Taiwanese POJ, Turkish, Ukrainian, and Vietnamese.
+- Available in 25 languages: Arabic, Chinese (Simplified and Traditional), Dutch, English (US), Finnish, French, Galician, German, Greek, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazilian), Romanian, Russian, Spanish, Swedish, Taiwanese POJ, Turkish, Ukrainian, and Vietnamese.
 
 <h2 id="privacy">Privacy <a class="anchor" href="#privacy" title="Permalink">¶</a></h2>
 
