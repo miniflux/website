@@ -35,6 +35,7 @@ App                                                                             
 [Flux Feed](https://apps.apple.com/app/flux-feed-for-miniflux/id6752505148)            | iOS                                      |                                      | Paid, proprietary
 [FluxNews](https://github.com/KevinCFechtel/FluxNews)                                   | iOS, Android                             | Miniflux API                         | Open source
 [FocusReader](https://play.google.com/store/apps/details?id=allen.town.focus.reader)   | Android                                  | Fever API                            | Freemium, proprietary
+[Folio News](https://jumpstartmedia.nl/apps/folio-news/)                               | iOS, macOS                               | Google Reader API                    | Freemium, proprietary (Miniflux sync is paid)
 [Kozue](https://kozue.app/en/)                                                         | Windows                                  | Miniflux API                         | Free, proprietary
 [Lire](https://lireapp.com/)                                                           | iOS, macOS                               | Fever API and Miniflux API (both)    | Paid, proprietary
 [Microflux](https://github.com/ConstantinCezarBegu/Microflux)                          | Android                                  | Miniflux API                         | Open source
