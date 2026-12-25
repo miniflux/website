@@ -55,6 +55,7 @@ App                                                                             
 [Skim](https://skim.pnut.pl/)                                                          | Android                                  | Miniflux API                         | Paid, proprietary
 [SmartRSS](https://vinsonguo.github.io/introducing-smartrss)                           | iOS, Android, Windows, macOS, Linux      |                                      | Freemium, proprietary
 [Unread](https://www.goldenhillsoftware.com/unread/)                                   | iOS, macOS                               | Fever API                            | Freemium, proprietary
+[Uterik](https://uterik.com/)                                                          | iOS                                      | Miniflux API                         | Free, proprietary
 
 <h2 id="web">Web Frontends <a class="anchor" href="#web" title="Permalink">¶</a></h2>
 
