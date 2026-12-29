@@ -7,6 +7,7 @@ url: docs/docker.html
 This document describes how to run Miniflux with Docker.
 
 - [Docker Compose](#docker-compose)
+- [Backup and Restore](#backup-restore)
 - [How to Run the Container Manually](#docker)
 - [Images, Architectures, and Tags](#registries)
 
@@ -76,6 +77,23 @@ miniflux:
 ```
 
 There are more examples in the Git repository with Traefik and Caddy: https://github.com/miniflux/v2/tree/main/contrib/docker-compose
+
+<h2 id="backup-restore">Backup and Restore <a class="anchor" href="#backup-restore" title="Permalink">¶</a></h2>
+
+With the Compose setup above, run `pg_dump` and `pg_restore` inside the `db` service:
+
+```bash
+# Backup
+docker compose exec -T db pg_dump -Fc -U miniflux miniflux > miniflux.dump
+
+# Restore, with Miniflux stopped
+docker compose stop miniflux
+docker compose exec -T db pg_restore --clean --if-exists -U miniflux -d miniflux < miniflux.dump
+docker compose start miniflux
+```
+
+Stop Miniflux before restoring, because the restore replaces the tables the running instance uses.
+The commands also work against a database that `RUN_MIGRATIONS=1` already initialized, since `--clean --if-exists` drops the existing objects first.
 
 <h2 id="docker">How to Run the Container Manually <a class="anchor" href="#docker" title="Permalink">¶</a></h2>
 
