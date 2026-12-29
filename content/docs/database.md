@@ -65,15 +65,27 @@ The <code>key=value</code> format shown above does not have this limitation.
 All Miniflux data is stored in PostgreSQL, so backing up Miniflux means backing up its database.
 Refer to the [PostgreSQL documentation](https://www.postgresql.org/docs/current/backup.html) for all the available options.
 
-Basic SQL dump example:
+Take a custom-format dump. It is compressed, and `pg_restore` can restore it selectively:
 
 ```bash
 # Backup
-pg_dump miniflux2 -f miniflux.dump
+pg_dump -Fc miniflux2 -f miniflux.dump
 
-# Restore
-psql miniflux2 < miniflux.dump
+# Restore, with Miniflux stopped
+pg_restore --clean --if-exists -d miniflux2 miniflux.dump
 ```
+
+A plain SQL dump works too, but restore it with `ON_ERROR_STOP` set. Otherwise `psql` keeps going after a failed statement and leaves the database half restored:
+
+```bash
+# Backup
+pg_dump miniflux2 -f miniflux.sql
+
+# Restore, with Miniflux stopped
+psql -v ON_ERROR_STOP=1 miniflux2 < miniflux.sql
+```
+
+Stop Miniflux before restoring. A restore replaces the tables that a running instance still uses, and migrations only run at startup.
 
 <h2 id="troubleshooting">Troubleshooting <a class="anchor" href="#troubleshooting" title="Permalink">¶</a></h2>
 
