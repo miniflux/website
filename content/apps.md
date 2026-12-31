@@ -27,6 +27,7 @@ For the remaining steps, see the website of the app.
 
 App                                                                                    | Platforms                                | Connects with                        | License
 ---------------------------------------------------------------------------------------|------------------------------------------|--------------------------------------|---------------------------------------------
+[Blaze Feeds](https://blazefeeds.nikpatil.com/miniflux-app)                            | iOS, Android                             | Google Reader API                    | Freemium, proprietary
 [Capy Reader](https://capyreader.com/)                                                 | Android                                  | Miniflux API                         | Open source
 [Feedler](https://feedlerapp.com/)                                                     | iOS, macOS                               | Google Reader API                    | Freemium, proprietary (Miniflux sync is paid)
 [FeedMe](https://play.google.com/store/apps/details?id=com.seazon.feedme)              | Android                                  | Fever API                            | Free, proprietary
